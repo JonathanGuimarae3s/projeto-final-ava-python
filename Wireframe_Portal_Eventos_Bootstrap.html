@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Wireframes | Portal de Eventos Culturais</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe"
+    crossorigin="anonymous">
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body data-bs-theme="light">
+  <header class="guide-header text-white py-5">
+    <div class="container">
+      <span class="badge text-bg-light mb-3">Projeto individual</span>
+      <h1 class="display-5 fw-bold">Wireframes do Portal de Eventos Culturais</h1>
+      <p class="lead mb-0">
+        Referência visual construída com classes simples do Bootstrap.
+        O wireframe não possui lógica Django nem banco de dados.
+      </p>
+    </div>
+  </header>
+
+  <nav class="screen-index py-3" aria-label="Índice das telas">
+    <div class="container d-flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-outline-primary" href="#home">1. Home</a>
+      <a class="btn btn-sm btn-outline-primary" href="#eventos">2. Eventos</a>
+      <a class="btn btn-sm btn-outline-primary" href="#detalhe">3. Detalhe</a>
+      <a class="btn btn-sm btn-outline-primary" href="#cadastro">4. Cadastro</a>
+      <a class="btn btn-sm btn-outline-primary" href="#login">5. Login</a>
+      <a class="btn btn-sm btn-outline-primary" href="#inscricoes">6. Minhas inscrições</a>
+      <a class="btn btn-sm btn-outline-primary" href="#painel">7. Painel</a>
+      <a class="btn btn-sm btn-outline-primary" href="#formulario">8. Formulário</a>
+      <a class="btn btn-sm btn-outline-primary" href="#exclusao">9. Exclusão</a>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="alert wire-note mb-5">
+      <h2 class="h5">Como utilizar</h2>
+      <p class="mb-0">
+        Observe a organização de cada tela e identifique as classes Bootstrap.
+        No projeto Django, substitua os exemplos por dados do banco, URLs nomeadas,
+        condições de autenticação e formulários reais.
+      </p>
+    </div>
+
+    <section class="card shadow-sm mb-5">
+      <div class="card-body p-4">
+        <h2 class="h4">Como ler uma tela antes de programar</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h3 class="h6 text-primary">1. Componente</h3>
+            <p class="small mb-0">É uma peça visual pronta, como Navbar, Card, Button, Form, Alert, Badge ou Table.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h6 text-primary">2. Layout</h3>
+            <p class="small mb-0">Define a organização: Container, Grid, Row e Columns controlam largura e posição.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h6 text-primary">3. Utilitário</h3>
+            <p class="small mb-0">É uma classe pequena para espaçamento, cor, alinhamento ou exibição, como <code>mb-3</code> e <code>d-flex</code>.</p>
+          </div>
+        </div>
+        <hr>
+        <p class="mb-0"><strong>Estratégia:</strong> construa primeiro o container e o grid, depois adicione os componentes e, por último, ajuste os utilitários.</p>
+      </div>
+    </section>
+
+    <!-- TELA 1: HOME -->
+    <section id="home" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <span class="required-chip">Tela obrigatória</span>
+          <h2 class="mt-2 mb-1">1. Home</h2>
+          <p class="text-secondary mb-0">Apresenta o portal e os eventos em destaque.</p>
+        </div>
+        <code>home.html</code>
+      </div>
+
+      <div class="card build-guide mb-3">
+        <div class="card-body p-4">
+          <h3 class="h5">Dicas para construir a Home</h3>
+          <div class="row g-3">
+            <div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Navbar para navegação.</li><li>Hero para a chamada principal.</li><li>Cards para eventos.</li><li>Footer para informações finais.</li></ul></div>
+            <div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">navbar</span><span class="class-chip">container</span><span class="class-chip">row</span><span class="class-chip">col-lg-*</span><span class="class-chip">card</span><span class="class-chip">btn</span><span class="class-chip">badge</span><span class="class-chip">py-5</span></div></div>
+            <div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Navbar e links.</li><li>Hero com duas colunas.</li><li>Grid de eventos.</li><li>Footer.</li><li>Depois substitua exemplos por dados Django.</li></ol></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-address">127.0.0.1:8000/</span>
+        </div>
+
+        <nav class="portal-navbar py-3">
+          <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <a class="navbar-brand fw-bold" href="#home">Conecta Cultura</a>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <a href="#home">Home</a>
+              <a href="#eventos">Eventos</a>
+              <a href="#cadastro">Cadastrar-se</a>
+              <a class="btn btn-outline-light btn-sm" href="#login">Entrar</a>
+            </div>
+          </div>
+        </nav>
+
+        <section class="portal-hero py-5">
+          <div class="container py-3">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7">
+                <span class="badge text-bg-primary mb-3">Cultura perto de você</span>
+                <h3 class="display-6 fw-bold">Descubra eventos e reserve seu lugar</h3>
+                <p class="lead text-secondary">
+                  Consulte palestras, oficinas, shows e exposições organizados pelo centro cultural.
+                </p>
+                <a class="btn btn-primary" href="#eventos">Ver eventos</a>
+              </div>
+              <div class="col-lg-5">
+                <div class="image-placeholder">Imagem ou ilustração do portal</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-5">
+          <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3 class="h2 mb-0">Eventos em destaque</h3>
+              <a href="#eventos">Ver todos</a>
+            </div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <div class="col">
+                <article class="card h-100 shadow-sm">
+                  <div class="image-placeholder small rounded-0 border-0 border-bottom">Imagem do evento</div>
+                  <div class="card-body">
+                    <span class="badge text-bg-success mb-2">Publicado</span>
+                    <h4 class="h5">Festival de Música</h4>
+                    <p class="text-secondary">Apresentações de artistas locais.</p>
+                    <a class="btn btn-outline-primary" href="#detalhe">Saiba mais</a>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card h-100 shadow-sm">
+                  <div class="image-placeholder small rounded-0 border-0 border-bottom">Imagem do evento</div>
+                  <div class="card-body">
+                    <span class="badge text-bg-success mb-2">Publicado</span>
+                    <h4 class="h5">Oficina de Fotografia</h4>
+                    <p class="text-secondary">Prática básica para iniciantes.</p>
+                    <a class="btn btn-outline-primary" href="#detalhe">Saiba mais</a>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card h-100 shadow-sm">
+                  <div class="image-placeholder small rounded-0 border-0 border-bottom">Imagem do evento</div>
+                  <div class="card-body">
+                    <span class="badge text-bg-success mb-2">Publicado</span>
+                    <h4 class="h5">Encontro de Literatura</h4>
+                    <p class="text-secondary">Autores e leitores em conversa.</p>
+                    <a class="btn btn-outline-primary" href="#detalhe">Saiba mais</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="portal-footer py-4">
+          <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>Conecta Cultura</span>
+            <span>contato@conectacultura.com</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- TELA 2: LISTA -->
+    <section id="eventos" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <span class="required-chip">Tela obrigatória</span>
+          <h2 class="mt-2 mb-1">2. Lista de eventos</h2>
+          <p class="text-secondary mb-0">Exibe dados do banco em cards e permite filtrar.</p>
+        </div>
+        <code>eventos.html</code>
+      </div>
+      <div class="card build-guide mb-3"><div class="card-body p-4"><h3 class="h5">Dicas para construir a lista de eventos</h3><div class="row g-3"><div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Título da página.</li><li>Select e botão de filtro.</li><li>Grid de cards.</li><li>Badge para categoria e status.</li></ul></div><div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">form-select</span><span class="class-chip">row-cols-md-2</span><span class="class-chip">row-cols-xl-3</span><span class="class-chip">g-4</span><span class="class-chip">card h-100</span><span class="class-chip">text-bg-success</span></div></div><div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Cabeçalho.</li><li>Formulário de filtro.</li><li>Um card estático.</li><li>Repita com o loop Django.</li><li>Crie o estado vazio.</li></ol></div></div></div></div>
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-address">127.0.0.1:8000/eventos/</span>
+        </div>
+        <nav class="portal-navbar py-3">
+          <div class="container d-flex justify-content-between align-items-center gap-3">
+            <strong>Conecta Cultura</strong>
+            <div class="d-flex gap-3"><a href="#home">Home</a><a href="#eventos">Eventos</a><a href="#login">Entrar</a></div>
+          </div>
+        </nav>
+        <div class="container py-5">
+          <div class="row g-4 align-items-end mb-4">
+            <div class="col-lg-7">
+              <h3 class="display-6 fw-bold mb-2">Eventos culturais</h3>
+              <p class="text-secondary mb-0">Escolha um evento e consulte as sessões disponíveis.</p>
+            </div>
+            <div class="col-lg-5">
+              <div class="row g-2">
+                <div class="col-sm-8">
+                  <label class="form-label" for="categoria">Categoria</label>
+                  <select id="categoria" class="form-select">
+                    <option>Todas</option><option>Música</option><option>Oficina</option><option>Literatura</option>
+                  </select>
+                </div>
+                <div class="col-sm-4 d-grid">
+                  <span class="form-label">&nbsp;</span>
+                  <button class="btn btn-primary" type="button">Filtrar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            <div class="col">
+              <article class="card h-100 shadow-sm">
+                <div class="image-placeholder small rounded-0 border-0 border-bottom">{{ evento.imagem }}</div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2 mb-2">
+                    <span class="badge text-bg-primary">Música</span>
+                    <span class="badge text-bg-success">Publicado</span>
+                  </div>
+                  <h4 class="h5">{{ evento.titulo }}</h4>
+                  <p class="text-secondary">{{ evento.descricao resumida }}</p>
+                  <a class="btn btn-outline-primary" href="#detalhe">Saiba mais</a>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100 shadow-sm">
+                <div class="image-placeholder small rounded-0 border-0 border-bottom">{{ evento.imagem }}</div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2 mb-2">
+                    <span class="badge text-bg-primary">Oficina</span>
+                    <span class="badge text-bg-success">Publicado</span>
+                  </div>
+                  <h4 class="h5">{{ evento.titulo }}</h4>
+                  <p class="text-secondary">{{ evento.descricao resumida }}</p>
+                  <a class="btn btn-outline-primary" href="#detalhe">Saiba mais</a>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100 shadow-sm">
+                <div class="image-placeholder small rounded-0 border-0 border-bottom">{{ evento.imagem }}</div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2 mb-2">
+                    <span class="badge text-bg-primary">Literatura</span>
+                    <span class="badge text-bg-success">Publicado</span>
+                  </div>
+                  <h4 class="h5">{{ evento.titulo }}</h4>
+                  <p class="text-secondary">{{ evento.descricao resumida }}</p>
+                  <a class="btn btn-outline-primary" href="#detalhe">Saiba mais</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 3: DETALHE -->
+    <section id="detalhe" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <span class="required-chip">Tela obrigatória</span>
+          <h2 class="mt-2 mb-1">3. Detalhe do evento</h2>
+          <p class="text-secondary mb-0">Mostra o evento, suas sessões e a ação Inscrever-se.</p>
+        </div>
+        <code>detalhe_evento.html</code>
+      </div>
+      <div class="card build-guide mb-3"><div class="card-body p-4"><h3 class="h5">Dicas para construir o detalhe</h3><div class="row g-3"><div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Imagem e descrição em duas colunas.</li><li>Badges de categoria e status.</li><li>Alert para a sessão.</li><li>Tabela de sessões.</li><li>Botão Inscrever-se.</li></ul></div><div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">row align-items-start</span><span class="class-chip">badge</span><span class="class-chip">alert</span><span class="class-chip">table-responsive</span><span class="class-chip">table-striped</span><span class="class-chip">btn-sm</span></div></div><div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Dados do Evento.</li><li>Loop das Sessões.</li><li>Tabela responsiva.</li><li>Formulário POST em cada sessão.</li><li>Mensagem quando não houver sessão.</li></ol></div></div></div></div>
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-address">127.0.0.1:8000/eventos/1/</span>
+        </div>
+        <nav class="portal-navbar py-3"><div class="container d-flex justify-content-between"><strong>Conecta Cultura</strong><a href="#eventos">Voltar aos eventos</a></div></nav>
+        <div class="container py-5">
+          <div class="row g-4 align-items-start mb-5">
+            <div class="col-lg-5"><div class="image-placeholder">{{ evento.imagem }}</div></div>
+            <div class="col-lg-7">
+              <div class="d-flex flex-wrap gap-2 mb-3"><span class="badge text-bg-primary">{{ categoria }}</span><span class="badge text-bg-success">{{ status }}</span></div>
+              <h3 class="display-6 fw-bold">{{ evento.titulo }}</h3>
+              <p class="lead text-secondary">{{ evento.descricao }}</p>
+              <div class="alert alert-info mb-0">Último evento acessado: informação recuperada da sessão.</div>
+            </div>
+          </div>
+          <h4 class="h2 mb-3">Sessões disponíveis</h4>
+          <div class="table-responsive">
+            <table class="table table-striped align-middle">
+              <thead><tr><th>Data</th><th>Horário</th><th>Local</th><th>Vagas</th><th>Status</th><th>Ação</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>15/01/2027</td><td>19:00</td><td>Auditório</td><td>30</td><td><span class="badge text-bg-success">Aberta</span></td>
+                  <td><button class="btn btn-primary btn-sm" type="button">Inscrever-se</button></td>
+                </tr>
+                <tr>
+                  <td>22/01/2027</td><td>18:30</td><td>Sala 2</td><td>20</td><td><span class="badge text-bg-secondary">Encerrada</span></td>
+                  <td><button class="btn btn-secondary btn-sm" type="button" disabled>Indisponível</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert wire-note mt-4 mb-0"><strong>No Django:</strong> o botão deve ficar dentro de um formulário POST com CSRF e deve usar o usuário autenticado.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 4: CADASTRO -->
+    <section id="cadastro" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3"><div><span class="required-chip">Tela obrigatória</span><h2 class="mt-2 mb-1">4. Cadastro</h2><p class="text-secondary mb-0">Cria a conta do participante.</p></div><code>cadastro.html</code></div>
+      <div class="card build-guide mb-3"><div class="card-body p-4"><h3 class="h5">Dicas para construir o cadastro</h3><div class="row g-3"><div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Card centralizado.</li><li>Labels e inputs.</li><li>Mensagens de validação.</li><li>Botão de largura total.</li><li>Link para Login.</li></ul></div><div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">justify-content-center</span><span class="class-chip">card</span><span class="class-chip">form-label</span><span class="class-chip">form-control</span><span class="class-chip">alert-danger</span><span class="class-chip">w-100</span></div></div><div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Container centralizado.</li><li>Card.</li><li>Campos do formulário.</li><li>Erros de cada campo.</li><li>Botão e link.</li></ol></div></div></div></div>
+      <div class="browser-frame">
+        <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">127.0.0.1:8000/contas/cadastro/</span></div>
+        <div class="login-shell py-5">
+          <div class="container">
+            <div class="row justify-content-center"><div class="col-md-8 col-lg-5">
+              <div class="card shadow-sm"><div class="card-body p-4 p-md-5">
+                <h3 class="h2">Criar conta</h3><p class="text-secondary">Cadastre-se para realizar inscrições.</p>
+                <form>
+                  <div class="mb-3"><label class="form-label" for="usuario">Usuário</label><input id="usuario" class="form-control" placeholder="Escolha um username"></div>
+                  <div class="mb-3"><label class="form-label" for="email">E-mail</label><input id="email" type="email" class="form-control" placeholder="nome@exemplo.com"></div>
+                  <div class="mb-3"><label class="form-label" for="senha1">Senha</label><input id="senha1" type="password" class="form-control"></div>
+                  <div class="mb-3"><label class="form-label" for="senha2">Confirmar senha</label><input id="senha2" type="password" class="form-control"></div>
+                  <div class="alert alert-danger py-2">Área reservada para erros de validação.</div>
+                  <button class="btn btn-primary w-100" type="button">Criar minha conta</button>
+                </form>
+                <p class="text-center mt-3 mb-0">Já possui conta? <a href="#login">Entrar</a></p>
+              </div></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 5: LOGIN -->
+    <section id="login" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3"><div><span class="required-chip">Tela obrigatória</span><h2 class="mt-2 mb-1">5. Login</h2><p class="text-secondary mb-0">Autentica participante ou organizador.</p></div><code>login.html</code></div>
+      <div class="card build-guide mb-3"><div class="card-body p-4"><h3 class="h5">Dicas para construir o Login</h3><div class="row g-3"><div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Card centralizado.</li><li>Campo de usuário.</li><li>Campo de senha.</li><li>Erro geral do formulário.</li><li>Link para Cadastro.</li></ul></div><div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">min-vh-100</span><span class="class-chip">align-items-center</span><span class="class-chip">card shadow-sm</span><span class="class-chip">form-control</span><span class="class-chip">btn-primary</span><span class="class-chip">text-center</span></div></div><div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Centralize o card.</li><li>Mostre os campos do AuthenticationForm.</li><li>Mostre erros.</li><li>Adicione CSRF.</li><li>Adicione o link de cadastro.</li></ol></div></div></div></div>
+      <div class="browser-frame">
+        <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">127.0.0.1:8000/contas/login/</span></div>
+        <div class="login-shell py-5">
+          <div class="container"><div class="row justify-content-center"><div class="col-md-7 col-lg-5">
+            <div class="card shadow-sm"><div class="card-body p-4 p-md-5">
+              <h3 class="h2">Entrar no portal</h3><p class="text-secondary">Use sua conta para acessar as áreas protegidas.</p>
+              <form>
+                <div class="mb-3"><label class="form-label" for="login-usuario">Usuário</label><input id="login-usuario" class="form-control"></div>
+                <div class="mb-3"><label class="form-label" for="login-senha">Senha</label><input id="login-senha" type="password" class="form-control"></div>
+                <button class="btn btn-primary w-100" type="button">Entrar</button>
+              </form>
+              <p class="text-center mt-3 mb-0">Ainda não tem conta? <a href="#cadastro">Cadastrar-se</a></p>
+            </div></div>
+          </div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 6: MINHAS INSCRIÇÕES -->
+    <section id="inscricoes" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3"><div><span class="required-chip">Tela obrigatória</span><h2 class="mt-2 mb-1">6. Minhas inscrições</h2><p class="text-secondary mb-0">Exibe somente os registros de request.user.</p></div><code>minhas_inscricoes.html</code></div>
+      <div class="card build-guide mb-3"><div class="card-body p-4"><h3 class="h5">Dicas para construir Minhas inscrições</h3><div class="row g-3"><div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Navbar autenticada.</li><li>Cabeçalho e botão de retorno.</li><li>Cards das inscrições.</li><li>Lista de definição para os dados.</li><li>Estado vazio.</li></ul></div><div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">d-flex</span><span class="class-chip">justify-content-between</span><span class="class-chip">card h-100</span><span class="class-chip">badge</span><span class="class-chip">row</span><span class="class-chip">text-secondary</span></div></div><div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Filtre por request.user na view.</li><li>Crie o cabeçalho.</li><li>Monte um card.</li><li>Repita com for.</li><li>Use empty para o estado vazio.</li></ol></div></div></div></div>
+      <div class="browser-frame">
+        <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">127.0.0.1:8000/minhas-inscricoes/</span></div>
+        <nav class="portal-navbar py-3"><div class="container d-flex flex-wrap justify-content-between gap-3"><strong>Conecta Cultura</strong><div class="d-flex gap-3"><a href="#eventos">Eventos</a><a href="#inscricoes">Minhas inscrições</a><a href="#home">Sair</a></div></div></nav>
+        <div class="container py-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><span class="text-primary fw-bold">ÁREA DO PARTICIPANTE</span><h3 class="display-6 fw-bold mb-0">Minhas inscrições</h3></div><a class="btn btn-outline-primary" href="#eventos">Encontrar eventos</a></div>
+          <div class="row g-4">
+            <div class="col-lg-6"><article class="card h-100 shadow-sm"><div class="card-body p-4"><div class="d-flex justify-content-between gap-3"><div><span class="badge text-bg-success mb-2">Ativa</span><h4 class="h5">Festival de Música</h4></div><span class="text-secondary">#001</span></div><hr><dl class="row mb-0"><dt class="col-4">Data</dt><dd class="col-8">15/01/2027</dd><dt class="col-4">Horário</dt><dd class="col-8">19:00</dd><dt class="col-4">Local</dt><dd class="col-8 mb-0">Auditório</dd></dl></div></article></div>
+            <div class="col-lg-6"><div class="card h-100 border-dashed"><div class="card-body p-4 d-flex flex-column justify-content-center text-center"><h4 class="h5">Estado vazio</h4><p class="text-secondary">Se não existirem inscrições, mostre uma mensagem e um caminho para Eventos.</p></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 7: PAINEL -->
+    <section id="painel" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3"><div><span class="required-chip">Tela obrigatória</span><h2 class="mt-2 mb-1">7. Painel do organizador</h2><p class="text-secondary mb-0">Área protegida com lista e ações do CRUD.</p></div><code>painel_eventos.html</code></div>
+      <div class="card build-guide mb-3"><div class="card-body p-4"><h3 class="h5">Dicas para construir o Painel</h3><div class="row g-3"><div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Menu lateral.</li><li>Cards de indicadores.</li><li>Tabela de eventos.</li><li>Botões Novo, Editar e Excluir.</li><li>Área condicionada à permissão.</li></ul></div><div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">col-lg-3</span><span class="class-chip">col-lg-9</span><span class="class-chip">d-grid</span><span class="class-chip">table-responsive</span><span class="class-chip">text-end</span><span class="class-chip">btn-outline-danger</span></div></div><div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Proteja a view.</li><li>Crie duas colunas.</li><li>Monte o menu lateral.</li><li>Adicione os indicadores.</li><li>Liste eventos e ações permitidas.</li></ol></div></div></div></div>
+      <div class="browser-frame">
+        <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">127.0.0.1:8000/painel/eventos/</span></div>
+        <div class="container py-5">
+          <div class="row g-4">
+            <aside class="col-lg-3"><div class="dashboard-sidebar rounded p-4"><span class="text-primary fw-bold">ÁREA RESTRITA</span><h3 class="h4 mt-2">Organizador</h3><p class="text-secondary">Olá, usuário.</p><div class="d-grid gap-2"><a class="btn btn-primary" href="#painel">Gerenciar eventos</a><a class="btn btn-outline-secondary" href="#home">Ver portal público</a><a class="btn btn-outline-danger" href="#home">Sair</a></div></div></aside>
+            <div class="col-lg-9">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><span class="text-primary fw-bold">GESTÃO</span><h3 class="display-6 fw-bold mb-0">Eventos</h3></div><a class="btn btn-primary" href="#formulario">Novo evento</a></div>
+              <div class="row g-3 mb-4"><div class="col-sm-6"><div class="card stat-card"><div class="card-body"><span class="text-secondary">Total de eventos</span><strong class="d-block fs-3">3</strong></div></div></div><div class="col-sm-6"><div class="card stat-card"><div class="card-body"><span class="text-secondary">Publicados</span><strong class="d-block fs-3">2</strong></div></div></div></div>
+              <div class="card shadow-sm"><div class="card-body p-0"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th class="ps-4">Evento</th><th>Categoria</th><th>Status</th><th class="text-end pe-4">Ações</th></tr></thead><tbody><tr><td class="ps-4"><strong>Festival de Música</strong></td><td>Música</td><td><span class="badge text-bg-success">Publicado</span></td><td class="text-end pe-4"><a class="btn btn-sm btn-outline-primary" href="#formulario">Editar</a> <a class="btn btn-sm btn-outline-danger" href="#exclusao">Excluir</a></td></tr><tr><td class="ps-4"><strong>Oficina de Fotografia</strong></td><td>Oficina</td><td><span class="badge text-bg-warning">Planejado</span></td><td class="text-end pe-4"><a class="btn btn-sm btn-outline-primary" href="#formulario">Editar</a> <a class="btn btn-sm btn-outline-danger" href="#exclusao">Excluir</a></td></tr></tbody></table></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 8: FORMULÁRIO -->
+    <section id="formulario" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3"><div><span class="required-chip">Tela obrigatória</span><h2 class="mt-2 mb-1">8. Criar ou editar evento</h2><p class="text-secondary mb-0">Um único layout pode atender criação e edição.</p></div><code>evento_form.html</code></div>
+      <div class="card build-guide mb-3"><div class="card-body p-4"><h3 class="h5">Dicas para construir o formulário de Evento</h3><div class="row g-3"><div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Título da operação.</li><li>Inputs, textarea e selects.</li><li>Campo de arquivo.</li><li>Erros de validação.</li><li>Botões Salvar e Cancelar.</li></ul></div><div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">form-control</span><span class="class-chip">form-select</span><span class="class-chip">textarea</span><span class="class-chip">row g-3</span><span class="class-chip">form-text</span><span class="class-chip">btn-outline-secondary</span></div></div><div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Use o mesmo template para criar e editar.</li><li>Renderize os campos.</li><li>Mostre os erros.</li><li>Configure multipart.</li><li>Adicione Salvar e Cancelar.</li></ol></div></div></div></div>
+      <div class="browser-frame">
+        <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">127.0.0.1:8000/painel/eventos/novo/</span></div>
+        <div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8">
+          <div class="d-flex justify-content-between align-items-center mb-4"><div><span class="text-primary fw-bold">GESTÃO</span><h3 class="h1 mb-0">Novo evento</h3></div><a class="btn btn-outline-secondary" href="#painel">Cancelar</a></div>
+          <div class="card shadow-sm"><div class="card-body p-4">
+            <form>
+              <div class="mb-3"><label class="form-label" for="titulo">Título</label><input id="titulo" class="form-control" placeholder="Ex.: Festival de Música"></div>
+              <div class="mb-3"><label class="form-label" for="descricao">Descrição</label><textarea id="descricao" class="form-control" rows="5"></textarea></div>
+              <div class="row g-3"><div class="col-md-6"><label class="form-label" for="form-categoria">Categoria</label><select id="form-categoria" class="form-select"><option>Selecione</option><option>Música</option><option>Oficina</option></select></div><div class="col-md-6"><label class="form-label" for="status">Status</label><select id="status" class="form-select"><option>Planejado</option><option>Publicado</option><option>Encerrado</option></select></div></div>
+              <div class="mt-3 mb-4"><label class="form-label" for="imagem">Imagem</label><input id="imagem" type="file" class="form-control"><div class="form-text">No Django, o formulário precisa de multipart/form-data e request.FILES.</div></div>
+              <button class="btn btn-primary" type="button">Salvar evento</button>
+            </form>
+          </div></div>
+        </div></div></div>
+      </div>
+    </section>
+
+    <!-- TELA 9: EXCLUSÃO -->
+    <section id="exclusao" class="screen-section mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3"><div><span class="required-chip">Tela obrigatória</span><h2 class="mt-2 mb-1">9. Confirmação de exclusão</h2><p class="text-secondary mb-0">A exclusão deve acontecer somente após confirmação por POST.</p></div><code>evento_confirmar_exclusao.html</code></div>
+      <div class="card build-guide mb-3"><div class="card-body p-4"><h3 class="h5">Dicas para construir a confirmação</h3><div class="row g-3"><div class="col-lg-4"><strong>Componentes visuais</strong><ul class="small mt-2"><li>Card centralizado.</li><li>Badge ou título de atenção.</li><li>Nome do evento.</li><li>Alert de aviso.</li><li>Cancelar e Confirmar.</li></ul></div><div class="col-lg-4"><strong>Procure no Bootstrap</strong><div class="mt-2"><span class="class-chip">border-danger</span><span class="class-chip">text-bg-danger</span><span class="class-chip">alert-warning</span><span class="class-chip">btn-danger</span><span class="class-chip">justify-content-center</span><span class="class-chip">gap-2</span></div></div><div class="col-lg-4"><strong>Ordem sugerida</strong><ol class="small mt-2"><li>Mostre o objeto recebido.</li><li>Crie o formulário POST.</li><li>Adicione CSRF.</li><li>Crie Cancelar como link.</li><li>Crie Confirmar como button.</li></ol></div></div></div></div>
+      <div class="browser-frame">
+        <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">127.0.0.1:8000/painel/eventos/1/excluir/</span></div>
+        <div class="login-shell py-5"><div class="container"><div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+          <div class="card border-danger shadow-sm"><div class="card-body p-4 p-md-5 text-center"><span class="badge text-bg-danger mb-3">Atenção</span><h3 class="h2">Excluir evento?</h3><p class="text-secondary">Você está prestes a excluir <strong>{{ evento.titulo }}</strong>. Confirme somente se esta for a ação desejada.</p><div class="alert alert-warning">Verifique se existem sessões ou inscrições relacionadas antes de excluir.</div><div class="d-flex flex-wrap justify-content-center gap-2"><a class="btn btn-outline-secondary" href="#painel">Cancelar</a><button class="btn btn-danger" type="button">Confirmar exclusão</button></div></div></div>
+        </div></div></div></div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h4">O Django Admin não precisa de wireframe próprio</h2>
+        <p class="mb-0">
+          O Admin já é fornecido pelo Django. O aluno deverá registrar Evento, Sessão e Inscrição
+          e aplicar uma personalização simples com <code>list_display</code>, <code>search_fields</code>
+          ou <code>list_filter</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="guide-header text-white py-4">
+    <div class="container text-center">Wireframes de referência — Portal de Eventos Culturais</div>
+  </footer>
+</body>
+</html>
